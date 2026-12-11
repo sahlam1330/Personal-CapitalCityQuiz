@@ -42,13 +42,28 @@ async function loadQuiz() {
       .filter((line) => line.trim() !== "")
       .map(parseLine);
 
-    // Skip a header row such as "id,country,capital" or "country,capital"
-    const firstRow = rows[0].map((c) => c.toLowerCase());
-    const hasHeader = firstRow.includes("country") || firstRow.includes("capital");
+    // Strip an invisible BOM character that some CSV exports add to the first cell
+    rows[0][0] = rows[0][0].replace(/^\uFEFF/, "");
+
+    const header = rows[0].map((c) => c.toLowerCase());
+    const hasHeader = header.includes("country") || header.includes("capital");
     const data = hasHeader ? rows.slice(1) : rows;
 
-    // Column order: id, country, capital
-    quiz = data.map(([id, country, capital]) => ({ country, capital }));
+    // Find the columns by name when there is a header row.
+    // Without a header: 3 columns = id,country,capital; 2 columns = country,capital.
+    let countryIdx = rows[0].length >= 3 ? 1 : 0;
+    let capitalIdx = rows[0].length >= 3 ? 2 : 1;
+    if (hasHeader) {
+      if (header.includes("country")) countryIdx = header.indexOf("country");
+      if (header.includes("capital")) capitalIdx = header.indexOf("capital");
+    }
+
+    quiz = data.map((row) => ({
+      country: row[countryIdx],
+      capital: row[capitalIdx],
+    }));
+
+    console.log("Loaded", quiz.length, "rows. First row:", quiz[0]);
 
     nextQuestion();
   } catch (err) {
