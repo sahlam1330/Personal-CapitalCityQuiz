@@ -47,10 +47,8 @@ async function loadQuiz() {
     const hasHeader = firstRow.includes("country") || firstRow.includes("capital");
     const data = hasHeader ? rows.slice(1) : rows;
 
-    // Column order: country, capital.
-    // If your CSV starts with an id column (id,country,capital), change this to:
-    //   ([id, country, capital]) => ({ country, capital })
-    quiz = data.map(([country, capital]) => ({ country, capital }));
+    // Column order: id, country, capital
+    quiz = data.map(([id, country, capital]) => ({ country, capital }));
 
     nextQuestion();
   } catch (err) {
