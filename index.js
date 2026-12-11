@@ -50,6 +50,7 @@ the execution of that async function until a promise is settled*/
 app.get("/", async (req, res) => {
   totalCorrect = 0;
   await nextQuestion();
+  await loadCountry();
   console.log(currentQuestion);
   res.render("index.ejs", { question: currentQuestion });
 });
@@ -79,6 +80,14 @@ async function nextQuestion() {
   currentQuestion = randomCountry;
 }
 
+async function loadCountry() {
+    if (!sessionStorage.getItem("loadedCountry")) {
+        alert("Welcome to the Capital City Quiz! You will be asked to name the capital city of a country. Figure out without using google! Good luck!");
+        sessionStorage.setItem("loadedCountry", "true");
+    }
+}
+
 app.listen(port, () => {
   console.log(`Server is running at http://localhost:${port}`);
 });
+
