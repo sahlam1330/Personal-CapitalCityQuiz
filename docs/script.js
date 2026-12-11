@@ -10,7 +10,6 @@ const scoreEl = document.getElementById("score");
 const input = document.getElementById("userInput");
 const button = document.getElementById("submitBtn");
 
-
 // Splits one CSV line, keeping commas that are inside quotes
 function parseLine(line) {
   const cols = [];
@@ -33,7 +32,7 @@ function parseLine(line) {
 
 async function loadQuiz() {
   try {
-    const res = await fetch("countries.csv");
+    const res = await fetch("capitals.csv");
     if (!res.ok) throw new Error("HTTP " + res.status);
 
     const text = await res.text();
@@ -55,7 +54,7 @@ async function loadQuiz() {
 
     nextQuestion();
   } catch (err) {
-    countryName.textContent = "Could not load countries.csv";
+    countryName.textContent = "Could not load capitals.csv";
     console.error(err);
   }
 }
