@@ -9,6 +9,7 @@ const countryName = document.getElementById("countryName");
 const scoreEl = document.getElementById("score");
 const input = document.getElementById("userInput");
 const button = document.getElementById("submitBtn");
+const res = await fetch("countries.csv");
 
 // Splits one CSV line, keeping commas that are inside quotes
 function parseLine(line) {
