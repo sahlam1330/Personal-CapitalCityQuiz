@@ -79,6 +79,13 @@ function nextQuestion() {
   input.focus();
 }
 
+function loadCountry() {
+    if (!sessionStorage.getItem("loadedCountry")) {
+        alert("Welcome to the Capital City Quiz! You will be asked to name the capital city of a country. Figure out without using google! Good luck!");
+        sessionStorage.setItem("loadedCountry", "true");
+    }
+}
+
 form.addEventListener("submit", (e) => {
   e.preventDefault(); // stops the form from posting to /submit
   if (!question) return;
